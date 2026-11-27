@@ -1,0 +1,91 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (15 tests | 5 failed) 17ms
+   ✓ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 3ms
+     ✓ CT-02 agrega dos productos con ids distintos 1ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 0ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     ✓ CT-05 el mismo id suma las cantidades (A-03) 0ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+   ✓ RF-02 Subtotal y total (4)
+     ✓ CT-16 subtotal de un carrito vacío es 0 0ms
+     ✓ CT-17 subtotal suma precio x cantidad de cada producto 0ms
+     ✓ CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 1ms
+     ✓ CT-19 total sin descuento es igual al subtotal 0ms
+   ❯ RF-03 Descuento de 0 a 100 % (5)
+     × CT-20 10 % sobre un subtotal de 100 da total 90 8ms
+     × CT-21 descuento 0 deja el total igual al subtotal 1ms
+     × CT-22 descuento 100 da total 0, nunca negativo 0ms
+     × CT-23 19.99 x 3 con 15 % da 50.97 0ms
+     × CT-24 un segundo descuento reemplaza al primero (A-04) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-20 10 % sobre un subtotal de 100 da total 90
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:87:13
+     85|   test("CT-20 10 % sobre un subtotal de 100 da total 90", () => {
+     86|     const carrito = carritoCon(100, 1);
+     87|     carrito.aplicarDescuento(10);
+       |             ^
+     88|     expect(carrito.total()).toBe(90);
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-21 descuento 0 deja el total igual al subtotal
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:93:13
+     91|   test("CT-21 descuento 0 deja el total igual al subtotal", () => {
+     92|     const carrito = carritoCon(50, 2);
+     93|     carrito.aplicarDescuento(0);
+       |             ^
+     94|     expect(carrito.total()).toBe(100);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-22 descuento 100 da total 0, nunca negativo
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:99:13
+     97|   test("CT-22 descuento 100 da total 0, nunca negativo", () => {
+     98|     const carrito = carritoCon(100, 1);
+     99|     carrito.aplicarDescuento(100);
+       |             ^
+    100|     expect(carrito.total()).toBe(0);
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-23 19.99 x 3 con 15 % da 50.97
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:105:13
+    103|   test("CT-23 19.99 x 3 con 15 % da 50.97", () => {
+    104|     const carrito = carritoCon(19.99, 3);
+    105|     carrito.aplicarDescuento(15);
+       |             ^
+    106|     expect(carrito.total()).toBe(50.97);
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-24 un segundo descuento reemplaza al primero (A-04)
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:111:13
+    109|   test("CT-24 un segundo descuento reemplaza al primero (A-04)", () =>…
+    110|     const carrito = carritoCon(100, 1);
+    111|     carrito.aplicarDescuento(50);
+       |             ^
+    112|     carrito.aplicarDescuento(10);
+    113|     expect(carrito.total()).toBe(90);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  04:31:04
+   Duration  223ms (transform 45%, tests 28%, import 21%, worker 6%)
+

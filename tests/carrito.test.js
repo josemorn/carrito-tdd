@@ -74,3 +74,42 @@ describe("RF-02 Subtotal y total", () => {
     expect(carrito.total()).toBe(carrito.subtotal());
   });
 });
+
+describe("RF-03 Descuento de 0 a 100 %", () => {
+  const carritoCon = (precio, cantidad) => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: "x", nombre: "X", precio, cantidad });
+    return carrito;
+  };
+
+  test("CT-20 10 % sobre un subtotal de 100 da total 90", () => {
+    const carrito = carritoCon(100, 1);
+    carrito.aplicarDescuento(10);
+    expect(carrito.total()).toBe(90);
+  });
+
+  test("CT-21 descuento 0 deja el total igual al subtotal", () => {
+    const carrito = carritoCon(50, 2);
+    carrito.aplicarDescuento(0);
+    expect(carrito.total()).toBe(100);
+  });
+
+  test("CT-22 descuento 100 da total 0, nunca negativo", () => {
+    const carrito = carritoCon(100, 1);
+    carrito.aplicarDescuento(100);
+    expect(carrito.total()).toBe(0);
+  });
+
+  test("CT-23 19.99 x 3 con 15 % da 50.97", () => {
+    const carrito = carritoCon(19.99, 3);
+    carrito.aplicarDescuento(15);
+    expect(carrito.total()).toBe(50.97);
+  });
+
+  test("CT-24 un segundo descuento reemplaza al primero (A-04)", () => {
+    const carrito = carritoCon(100, 1);
+    carrito.aplicarDescuento(50);
+    carrito.aplicarDescuento(10);
+    expect(carrito.total()).toBe(90);
+  });
+});
