@@ -2,6 +2,7 @@ import { redondear2 } from "./dinero.js";
 
 export class Carrito {
   #productos = new Map();
+  #descuento = 0;
 
   agregarProducto(producto) {
     const existente = this.#productos.get(producto.id);
@@ -24,7 +25,12 @@ export class Carrito {
     return redondear2(suma);
   }
 
+  aplicarDescuento(porcentaje) {
+    this.#descuento = porcentaje;
+  }
+
   total() {
-    return this.subtotal();
+    const subtotal = this.subtotal();
+    return redondear2(subtotal - (subtotal * this.#descuento) / 100);
   }
 }
