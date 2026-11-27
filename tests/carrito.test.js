@@ -146,3 +146,64 @@ describe("RF-04 Actualizar cantidades y eliminar productos", () => {
     expect(carrito.total()).toBe(90);
   });
 });
+
+function esperarError(fn, Tipo, patron) {
+  expect(fn).toThrow(Tipo);
+  expect(fn).toThrow(patron);
+}
+
+describe("RF-05 Entradas inválidas con errores claros", () => {
+  const conCuaderno = () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    return carrito;
+  };
+
+  test("CT-07 mismo id con precio distinto lanza Error de conflicto", () => {
+    esperarError(() => conCuaderno().agregarProducto({ ...cuaderno, precio: 9 }), Error, /precio distinto/);
+  });
+
+  test("CT-08 precio negativo lanza RangeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, precio: -1 }), RangeError, /precio no puede ser negativo/);
+  });
+
+  test("CT-10 cantidad 0 lanza RangeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, cantidad: 0 }), RangeError, /entero mayor que cero/);
+  });
+
+  test("CT-11 cantidad negativa lanza RangeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, cantidad: -2 }), RangeError, /entero mayor que cero/);
+  });
+
+  test("CT-12 cantidad decimal lanza RangeError (A-02)", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, cantidad: 1.5 }), RangeError, /entero mayor que cero/);
+  });
+
+  test("CT-14 nombre vacío lanza TypeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, nombre: "  " }), TypeError, /nombre/);
+  });
+
+  test("CT-15 id vacío lanza TypeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, id: "" }), TypeError, /id/);
+  });
+
+  test("CT-25 descuento negativo lanza RangeError", () => {
+    esperarError(() => new Carrito().aplicarDescuento(-1), RangeError, /entre 0 y 100/);
+  });
+
+  test("CT-26 descuento sobre 100 lanza RangeError", () => {
+    esperarError(() => new Carrito().aplicarDescuento(100.01), RangeError, /entre 0 y 100/);
+  });
+
+  test("CT-32 actualizar un id inexistente lanza Error claro", () => {
+    esperarError(() => new Carrito().actualizarCantidad("zzz", 2), Error, /no existe/);
+  });
+
+  test("CT-33 eliminar un id inexistente lanza Error claro", () => {
+    esperarError(() => new Carrito().eliminarProducto("zzz"), Error, /no existe/);
+  });
+
+  test("CT-34 actualizar a cantidad 0 lanza RangeError (A-05)", () => {
+    esperarError(() => conCuaderno().actualizarCantidad("p1", 0), RangeError, /entero mayor que cero/);
+  });
+});

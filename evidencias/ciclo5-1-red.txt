@@ -1,0 +1,212 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (31 tests | 12 failed) 31ms
+   ✓ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 2ms
+     ✓ CT-02 agrega dos productos con ids distintos 1ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 0ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     ✓ CT-05 el mismo id suma las cantidades (A-03) 0ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+   ✓ RF-02 Subtotal y total (4)
+     ✓ CT-16 subtotal de un carrito vacío es 0 0ms
+     ✓ CT-17 subtotal suma precio x cantidad de cada producto 0ms
+     ✓ CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 1ms
+     ✓ CT-19 total sin descuento es igual al subtotal 0ms
+   ✓ RF-03 Descuento de 0 a 100 % (5)
+     ✓ CT-20 10 % sobre un subtotal de 100 da total 90 0ms
+     ✓ CT-21 descuento 0 deja el total igual al subtotal 0ms
+     ✓ CT-22 descuento 100 da total 0, nunca negativo 0ms
+     ✓ CT-23 19.99 x 3 con 15 % da 50.97 0ms
+     ✓ CT-24 un segundo descuento reemplaza al primero (A-04) 0ms
+   ✓ RF-04 Actualizar cantidades y eliminar productos (4)
+     ✓ CT-28 actualizar la cantidad cambia el subtotal 0ms
+     ✓ CT-29 eliminar un producto lo quita del carrito 0ms
+     ✓ CT-30 eliminar el único producto deja el carrito vacío 0ms
+     ✓ CT-31 el total refleja el descuento activo tras actualizar 0ms
+   ❯ RF-05 Entradas inválidas con errores claros (12)
+     × CT-07 mismo id con precio distinto lanza Error de conflicto 8ms
+     × CT-08 precio negativo lanza RangeError 1ms
+     × CT-10 cantidad 0 lanza RangeError 1ms
+     × CT-11 cantidad negativa lanza RangeError 0ms
+     × CT-12 cantidad decimal lanza RangeError (A-02) 1ms
+     × CT-14 nombre vacío lanza TypeError 4ms
+     × CT-15 id vacío lanza TypeError 1ms
+     × CT-25 descuento negativo lanza RangeError 0ms
+     × CT-26 descuento sobre 100 lanza RangeError 0ms
+     × CT-32 actualizar un id inexistente lanza Error claro 3ms
+     × CT-33 eliminar un id inexistente lanza Error claro 0ms
+     × CT-34 actualizar a cantidad 0 lanza RangeError (A-05) 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-07 mismo id con precio distinto lanza Error de conflicto
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:163:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-08 precio negativo lanza RangeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:167:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-10 cantidad 0 lanza RangeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:171:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-11 cantidad negativa lanza RangeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:175:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-12 cantidad decimal lanza RangeError (A-02)
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:179:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-14 nombre vacío lanza TypeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:183:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-15 id vacío lanza TypeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:187:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-25 descuento negativo lanza RangeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:191:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-26 descuento sobre 100 lanza RangeError
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:195:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-32 actualizar un id inexistente lanza Error claro
+AssertionError: expected [Function] to throw error matching /no existe/ but got 'Cannot set properties of undefined (s…'
+
+- Expected:
+/no existe/
+
++ Received:
+"Cannot set properties of undefined (setting 'cantidad')"
+
+ ❯ esperarError tests/carrito.test.js:152:14
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+    152|   expect(fn).toThrow(patron);
+       |              ^
+    153| }
+    154|
+ ❯ tests/carrito.test.js:199:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-33 eliminar un id inexistente lanza Error claro
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:203:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-34 actualizar a cantidad 0 lanza RangeError (A-05)
+AssertionError: expected function to throw an error, but it didn't
+ ❯ esperarError tests/carrito.test.js:151:14
+    149|
+    150| function esperarError(fn, Tipo, patron) {
+    151|   expect(fn).toThrow(Tipo);
+       |              ^
+    152|   expect(fn).toThrow(patron);
+    153| }
+ ❯ tests/carrito.test.js:207:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 19 passed (31)
+   Start at  04:31:31
+   Duration  296ms (transform 51%, tests 30%, import 15%, worker 4%)
+
