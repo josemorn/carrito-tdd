@@ -1,0 +1,39 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (6 tests | 1 failed) 16ms
+   ❯ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 2ms
+     ✓ CT-02 agrega dos productos con ids distintos 1ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 0ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     × CT-05 el mismo id suma las cantidades (A-03) 9ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-05 el mismo id suma las cantidades (A-03)
+AssertionError: expected [ { id: 'p1', …(3) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/carrito.test.js:38:23
+     36|     carrito.agregarProducto({ ...cuaderno, cantidad: 3 });
+     37|     const productos = carrito.obtenerProductos();
+     38|     expect(productos).toHaveLength(1);
+       |                       ^
+     39|     expect(productos[0].cantidad).toBe(5);
+     40|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:30:29
+   Duration  209ms (transform 38%, tests 30%, import 23%, worker 9%)
+
