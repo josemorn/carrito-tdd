@@ -19,7 +19,7 @@ export class Carrito {
     for (const p of this.#productos.values()) {
       suma += p.precio * p.cantidad;
     }
-    return suma;
+    return Math.round((suma + Number.EPSILON) * 100) / 100;
   }
 
   total() {
