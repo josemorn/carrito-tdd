@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+      Coverage enabled with v8
+
+ ✓ tests/carrito.test.js (35 tests) 17ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  04:31:54
+   Duration  279ms (import 38%, worker 27%, tests 26%, transform 8%)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |     100 |      100 |     100 |     100 |                   
+ carrito.js      |     100 |      100 |     100 |     100 |                   
+ dinero.js       |     100 |      100 |     100 |     100 |                   
+ validaciones.js |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------

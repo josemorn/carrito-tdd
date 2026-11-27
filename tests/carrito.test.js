@@ -207,3 +207,23 @@ describe("RF-05 Entradas inválidas con errores claros", () => {
     esperarError(() => conCuaderno().actualizarCantidad("p1", 0), RangeError, /entero mayor que cero/);
   });
 });
+
+describe("RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura)", () => {
+  test("CT-09 precio como texto lanza TypeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, precio: "10" }), TypeError, /precio debe ser un número finito/);
+  });
+
+  test("CT-13 cantidad como texto lanza TypeError", () => {
+    esperarError(() => new Carrito().agregarProducto({ ...cuaderno, cantidad: "2" }), TypeError, /cantidad debe ser un número finito/);
+  });
+
+  test("CT-27 descuento NaN lanza TypeError", () => {
+    esperarError(() => new Carrito().aplicarDescuento(NaN), TypeError, /descuento debe ser un número finito/);
+  });
+
+  test("CT-35 actualizar a cantidad texto lanza TypeError", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    esperarError(() => carrito.actualizarCantidad("p1", "3"), TypeError, /cantidad debe ser un número finito/);
+  });
+});
