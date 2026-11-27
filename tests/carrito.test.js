@@ -113,3 +113,36 @@ describe("RF-03 Descuento de 0 a 100 %", () => {
     expect(carrito.total()).toBe(90);
   });
 });
+
+describe("RF-04 Actualizar cantidades y eliminar productos", () => {
+  test("CT-28 actualizar la cantidad cambia el subtotal", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    carrito.actualizarCantidad("p1", 7);
+    expect(carrito.subtotal()).toBe(17.5);
+  });
+
+  test("CT-29 eliminar un producto lo quita del carrito", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    carrito.agregarProducto(lapiz);
+    carrito.eliminarProducto("p1");
+    expect(carrito.obtenerProductos()).toEqual([lapiz]);
+  });
+
+  test("CT-30 eliminar el único producto deja el carrito vacío", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    carrito.eliminarProducto("p1");
+    expect(carrito.obtenerProductos()).toEqual([]);
+    expect(carrito.subtotal()).toBe(0);
+  });
+
+  test("CT-31 el total refleja el descuento activo tras actualizar", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: "x", nombre: "X", precio: 10, cantidad: 1 });
+    carrito.aplicarDescuento(10);
+    carrito.actualizarCantidad("x", 10);
+    expect(carrito.total()).toBe(90);
+  });
+});

@@ -1,0 +1,84 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (19 tests | 4 failed) 18ms
+   ✓ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 2ms
+     ✓ CT-02 agrega dos productos con ids distintos 1ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 0ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     ✓ CT-05 el mismo id suma las cantidades (A-03) 0ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+   ✓ RF-02 Subtotal y total (4)
+     ✓ CT-16 subtotal de un carrito vacío es 0 0ms
+     ✓ CT-17 subtotal suma precio x cantidad de cada producto 0ms
+     ✓ CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 0ms
+     ✓ CT-19 total sin descuento es igual al subtotal 0ms
+   ✓ RF-03 Descuento de 0 a 100 % (5)
+     ✓ CT-20 10 % sobre un subtotal de 100 da total 90 0ms
+     ✓ CT-21 descuento 0 deja el total igual al subtotal 0ms
+     ✓ CT-22 descuento 100 da total 0, nunca negativo 0ms
+     ✓ CT-23 19.99 x 3 con 15 % da 50.97 0ms
+     ✓ CT-24 un segundo descuento reemplaza al primero (A-04) 0ms
+   ❯ RF-04 Actualizar cantidades y eliminar productos (4)
+     × CT-28 actualizar la cantidad cambia el subtotal 8ms
+     × CT-29 eliminar un producto lo quita del carrito 1ms
+     × CT-30 eliminar el único producto deja el carrito vacío 0ms
+     × CT-31 el total refleja el descuento activo tras actualizar 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-28 actualizar la cantidad cambia el subtotal
+TypeError: carrito.actualizarCantidad is not a function
+ ❯ tests/carrito.test.js:121:13
+    119|     const carrito = new Carrito();
+    120|     carrito.agregarProducto(cuaderno);
+    121|     carrito.actualizarCantidad("p1", 7);
+       |             ^
+    122|     expect(carrito.subtotal()).toBe(17.5);
+    123|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-29 eliminar un producto lo quita del carrito
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:129:13
+    127|     carrito.agregarProducto(cuaderno);
+    128|     carrito.agregarProducto(lapiz);
+    129|     carrito.eliminarProducto("p1");
+       |             ^
+    130|     expect(carrito.obtenerProductos()).toEqual([lapiz]);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-30 eliminar el único producto deja el carrito vacío
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:136:13
+    134|     const carrito = new Carrito();
+    135|     carrito.agregarProducto(cuaderno);
+    136|     carrito.eliminarProducto("p1");
+       |             ^
+    137|     expect(carrito.obtenerProductos()).toEqual([]);
+    138|     expect(carrito.subtotal()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-31 el total refleja el descuento activo tras actualizar
+TypeError: carrito.actualizarCantidad is not a function
+ ❯ tests/carrito.test.js:145:13
+    143|     carrito.agregarProducto({ id: "x", nombre: "X", precio: 10, cantid…
+    144|     carrito.aplicarDescuento(10);
+    145|     carrito.actualizarCantidad("x", 10);
+       |             ^
+    146|     expect(carrito.total()).toBe(90);
+    147|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 15 passed (19)
+   Start at  04:31:16
+   Duration  242ms (transform 50%, tests 25%, import 19%, worker 6%)
+
