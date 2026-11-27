@@ -48,3 +48,29 @@ describe("RF-01 Agregar productos", () => {
     expect(carrito.obtenerProductos()).toEqual([cuaderno]);
   });
 });
+
+describe("RF-02 Subtotal y total", () => {
+  test("CT-16 subtotal de un carrito vacío es 0", () => {
+    expect(new Carrito().subtotal()).toBe(0);
+  });
+
+  test("CT-17 subtotal suma precio x cantidad de cada producto", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: "a", nombre: "A", precio: 10, cantidad: 2 });
+    carrito.agregarProducto({ id: "b", nombre: "B", precio: 5, cantidad: 3 });
+    expect(carrito.subtotal()).toBe(35);
+  });
+
+  test("CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3)", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: "a", nombre: "A", precio: 0.1, cantidad: 3 });
+    expect(carrito.subtotal()).toBe(0.3);
+  });
+
+  test("CT-19 total sin descuento es igual al subtotal", () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(cuaderno);
+    carrito.agregarProducto(lapiz);
+    expect(carrito.total()).toBe(carrito.subtotal());
+  });
+});

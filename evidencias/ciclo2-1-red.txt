@@ -1,0 +1,73 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (10 tests | 4 failed) 16ms
+   ✓ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 2ms
+     ✓ CT-02 agrega dos productos con ids distintos 1ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 0ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     ✓ CT-05 el mismo id suma las cantidades (A-03) 0ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+   ❯ RF-02 Subtotal y total (4)
+     × CT-16 subtotal de un carrito vacío es 0 6ms
+     × CT-17 subtotal suma precio x cantidad de cada producto 1ms
+     × CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 1ms
+     × CT-19 total sin descuento es igual al subtotal 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-02 Subtotal y total > CT-16 subtotal de un carrito vacío es 0
+TypeError: (intermediate value).subtotal is not a function
+ ❯ tests/carrito.test.js:54:26
+     52| describe("RF-02 Subtotal y total", () => {
+     53|   test("CT-16 subtotal de un carrito vacío es 0", () => {
+     54|     expect(new Carrito().subtotal()).toBe(0);
+       |                          ^
+     55|   });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 Subtotal y total > CT-17 subtotal suma precio x cantidad de cada producto
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:61:20
+     59|     carrito.agregarProducto({ id: "a", nombre: "A", precio: 10, cantid…
+     60|     carrito.agregarProducto({ id: "b", nombre: "B", precio: 5, cantida…
+     61|     expect(carrito.subtotal()).toBe(35);
+       |                    ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 Subtotal y total > CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3)
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:67:20
+     65|     const carrito = new Carrito();
+     66|     carrito.agregarProducto({ id: "a", nombre: "A", precio: 0.1, canti…
+     67|     expect(carrito.subtotal()).toBe(0.3);
+       |                    ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 Subtotal y total > CT-19 total sin descuento es igual al subtotal
+TypeError: carrito.total is not a function
+ ❯ tests/carrito.test.js:74:20
+     72|     carrito.agregarProducto(cuaderno);
+     73|     carrito.agregarProducto(lapiz);
+     74|     expect(carrito.total()).toBe(carrito.subtotal());
+       |                    ^
+     75|   });
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  04:30:44
+   Duration  278ms (transform 55%, import 23%, tests 17%, worker 4%)
+
