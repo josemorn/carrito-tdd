@@ -26,10 +26,10 @@ export class Carrito {
   }
 
   subtotal() {
-    let suma = 0;
-    for (const p of this.#productos.values()) {
-      suma += p.precio * p.cantidad;
-    }
+    const suma = [...this.#productos.values()].reduce(
+      (acumulado, p) => acumulado + p.precio * p.cantidad,
+      0,
+    );
     return redondear2(suma);
   }
 
