@@ -1,3 +1,5 @@
+import { redondear2 } from "./dinero.js";
+
 export class Carrito {
   #productos = new Map();
 
@@ -19,7 +21,7 @@ export class Carrito {
     for (const p of this.#productos.values()) {
       suma += p.precio * p.cantidad;
     }
-    return Math.round((suma + Number.EPSILON) * 100) / 100;
+    return redondear2(suma);
   }
 
   total() {
