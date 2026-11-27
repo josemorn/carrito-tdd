@@ -1,0 +1,92 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (6 tests | 6 failed) 13ms
+   ❯ RF-01 Agregar productos (6)
+     × CT-01 agrega un producto válido 6ms
+     × CT-02 agrega dos productos con ids distintos 1ms
+     × CT-03 acepta cantidad 1 (mínima válida) 1ms
+     × CT-04 acepta precio 0 (supuesto A-01) 0ms
+     × CT-05 el mismo id suma las cantidades (A-03) 0ms
+     × CT-06 modificar la lista devuelta no altera el carrito 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-01 agrega un producto válido
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:10:13
+      8|   test("CT-01 agrega un producto válido", () => {
+      9|     const carrito = new Carrito();
+     10|     carrito.agregarProducto(cuaderno);
+       |             ^
+     11|     expect(carrito.obtenerProductos()).toEqual([cuaderno]);
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-02 agrega dos productos con ids distintos
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:16:13
+     14|   test("CT-02 agrega dos productos con ids distintos", () => {
+     15|     const carrito = new Carrito();
+     16|     carrito.agregarProducto(cuaderno);
+       |             ^
+     17|     carrito.agregarProducto(lapiz);
+     18|     expect(carrito.obtenerProductos()).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-03 acepta cantidad 1 (mínima válida)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:23:13
+     21|   test("CT-03 acepta cantidad 1 (mínima válida)", () => {
+     22|     const carrito = new Carrito();
+     23|     carrito.agregarProducto({ ...cuaderno, cantidad: 1 });
+       |             ^
+     24|     expect(carrito.obtenerProductos()[0].cantidad).toBe(1);
+     25|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-04 acepta precio 0 (supuesto A-01)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:29:13
+     27|   test("CT-04 acepta precio 0 (supuesto A-01)", () => {
+     28|     const carrito = new Carrito();
+     29|     carrito.agregarProducto({ ...cuaderno, precio: 0 });
+       |             ^
+     30|     expect(carrito.obtenerProductos()[0].precio).toBe(0);
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-05 el mismo id suma las cantidades (A-03)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:35:13
+     33|   test("CT-05 el mismo id suma las cantidades (A-03)", () => {
+     34|     const carrito = new Carrito();
+     35|     carrito.agregarProducto({ ...cuaderno, cantidad: 2 });
+       |             ^
+     36|     carrito.agregarProducto({ ...cuaderno, cantidad: 3 });
+     37|     const productos = carrito.obtenerProductos();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 Agregar productos > CT-06 modificar la lista devuelta no altera el carrito
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:44:13
+     42|   test("CT-06 modificar la lista devuelta no altera el carrito", () =>…
+     43|     const carrito = new Carrito();
+     44|     carrito.agregarProducto(cuaderno);
+       |             ^
+     45|     const lista = carrito.obtenerProductos();
+     46|     lista[0].cantidad = 999;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  04:30:23
+   Duration  275ms (transform 48%, import 24%, tests 21%, worker 7%)
+
