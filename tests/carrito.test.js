@@ -227,3 +227,9 @@ describe("RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura)", 
     esperarError(() => carrito.actualizarCantidad("p1", "3"), TypeError, /cantidad debe ser un número finito/);
   });
 });
+
+describe("RF-05 Producto ausente (hallado al explorar con cobertura al 100 %)", () => {
+  test("CT-36 agregar un producto indefinido lanza TypeError claro", () => {
+    esperarError(() => new Carrito().agregarProducto(undefined), TypeError, /producto debe ser un objeto/);
+  });
+});
