@@ -29,8 +29,12 @@ export class Carrito {
     this.#descuento = porcentaje;
   }
 
+  #montoDescuento(subtotal) {
+    return (subtotal * this.#descuento) / 100;
+  }
+
   total() {
     const subtotal = this.subtotal();
-    return redondear2(subtotal - (subtotal * this.#descuento) / 100);
+    return redondear2(subtotal - this.#montoDescuento(subtotal));
   }
 }
