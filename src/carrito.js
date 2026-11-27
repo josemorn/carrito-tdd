@@ -2,7 +2,12 @@ export class Carrito {
   #productos = [];
 
   agregarProducto(producto) {
-    this.#productos.push({ ...producto });
+    const existente = this.#productos.find((p) => p.id === producto.id);
+    if (existente) {
+      existente.cantidad += producto.cantidad;
+    } else {
+      this.#productos.push({ ...producto });
+    }
   }
 
   obtenerProductos() {
