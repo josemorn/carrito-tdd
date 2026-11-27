@@ -2,8 +2,7 @@ import { redondear2 } from "./dinero.js";
 import {
   validarCantidad,
   validarPorcentaje,
-  validarPrecio,
-  validarTexto,
+  validarProducto,
 } from "./validaciones.js";
 
 export class Carrito {
@@ -11,19 +10,20 @@ export class Carrito {
   #descuento = 0;
 
   agregarProducto(producto) {
-    validarTexto(producto.id, "El id");
-    validarTexto(producto.nombre, "El nombre");
-    validarPrecio(producto.precio);
-    validarCantidad(producto.cantidad);
+    validarProducto(producto);
     const existente = this.#productos.get(producto.id);
     if (existente) {
-      if (existente.precio !== producto.precio) {
-        throw new Error(`El producto ${producto.id} ya existe con un precio distinto`);
-      }
-      existente.cantidad += producto.cantidad;
+      this.#acumular(existente, producto);
     } else {
       this.#productos.set(producto.id, { ...producto });
     }
+  }
+
+  #acumular(existente, producto) {
+    if (existente.precio !== producto.precio) {
+      throw new Error(`El producto ${producto.id} ya existe con un precio distinto`);
+    }
+    existente.cantidad += producto.cantidad;
   }
 
   obtenerProductos() {

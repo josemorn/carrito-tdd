@@ -30,3 +30,10 @@ export function validarPorcentaje(porcentaje) {
     throw new RangeError("El descuento debe estar entre 0 y 100");
   }
 }
+
+export function validarProducto({ id, nombre, precio, cantidad }) {
+  validarTexto(id, "El id");
+  validarTexto(nombre, "El nombre");
+  validarPrecio(precio);
+  validarCantidad(cantidad);
+}
