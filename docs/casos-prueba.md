@@ -1,6 +1,6 @@
 # Tabla de casos de prueba
 
-Cada requisito se convierte en casos **normales**, **de borde** e **inválidos**. El ID del caso aparece en el nombre de la prueba Vitest (`tests/carrito.test.js`). La columna *Ciclo* indica en qué ciclo TDD se escribió: C1 a C4 siguen los requisitos RF-01 a RF-04; C5 agrupa los casos negativos de RF-05; C5b son los casos negativos añadidos tras analizar la cobertura.
+Cada requisito se convierte en casos **normales**, **de borde** e **inválidos**. El ID del caso aparece en el nombre de la prueba Vitest (`tests/carrito.test.js`). La columna *Ciclo* indica en qué ciclo TDD se escribió: C1 a C4 siguen los requisitos RF-01 a RF-04; C5 agrupa los casos negativos de RF-05; C5b son los casos negativos añadidos tras analizar la cobertura; C6 cubre un caso hallado al explorar con la cobertura ya en 100 %.
 
 | ID | Requisito | Tipo | Entrada | Resultado esperado | Ciclo |
 |----|-----------|------|---------|--------------------|-------|
@@ -39,6 +39,7 @@ Cada requisito se convierte en casos **normales**, **de borde** e **inválidos**
 | CT-33 | RF-05 | Inválido | Eliminar un id inexistente | Error "no existe" | C5 |
 | CT-34 | RF-05 | Inválido | Actualizar a cantidad 0 (A-05) | RangeError | C5 |
 | CT-35 | RF-05 | Inválido | Actualizar a cantidad "3" (texto) | TypeError | C5b |
+| CT-36 | RF-05 | Inválido | Agregar un producto indefinido | TypeError con mensaje claro | C6 |
 
 ## Resumen
 
@@ -46,5 +47,5 @@ Cada requisito se convierte en casos **normales**, **de borde** e **inválidos**
 |------|-------|
 | Normal | 12 |
 | Borde | 7 |
-| Inválido | 16 |
-| **Total** | **35** |
+| Inválido | 17 |
+| **Total** | **36** |
