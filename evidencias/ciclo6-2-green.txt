@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ✓ tests/carrito.test.js (36 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  04:32:26
+   Duration  210ms (transform 40%, tests 28%, import 25%, worker 7%)
+
