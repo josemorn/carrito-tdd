@@ -13,4 +13,16 @@ export class Carrito {
   obtenerProductos() {
     return [...this.#productos.values()].map((p) => ({ ...p }));
   }
+
+  subtotal() {
+    let suma = 0;
+    for (const p of this.#productos.values()) {
+      suma += p.precio * p.cantidad;
+    }
+    return suma;
+  }
+
+  total() {
+    return this.subtotal();
+  }
 }

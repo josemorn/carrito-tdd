@@ -1,0 +1,44 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ❯ tests/carrito.test.js (10 tests | 1 failed) 24ms
+   ✓ RF-01 Agregar productos (6)
+     ✓ CT-01 agrega un producto válido 3ms
+     ✓ CT-02 agrega dos productos con ids distintos 2ms
+     ✓ CT-03 acepta cantidad 1 (mínima válida) 1ms
+     ✓ CT-04 acepta precio 0 (supuesto A-01) 0ms
+     ✓ CT-05 el mismo id suma las cantidades (A-03) 1ms
+     ✓ CT-06 modificar la lista devuelta no altera el carrito 0ms
+   ❯ RF-02 Subtotal y total (4)
+     ✓ CT-16 subtotal de un carrito vacío es 0 0ms
+     ✓ CT-17 subtotal suma precio x cantidad de cada producto 0ms
+     × CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 12ms
+     ✓ CT-19 total sin descuento es igual al subtotal 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-02 Subtotal y total > CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3)
+AssertionError: expected 0.30000000000000004 to be 0.3 // Object.is equality
+
+- Expected
++ Received
+
+- 0.3
++ 0.30000000000000004
+
+ ❯ tests/carrito.test.js:67:32
+     65|     const carrito = new Carrito();
+     66|     carrito.agregarProducto({ id: "a", nombre: "A", precio: 0.1, canti…
+     67|     expect(carrito.subtotal()).toBe(0.3);
+       |                                ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  04:30:46
+   Duration  272ms (transform 38%, tests 32%, import 23%, worker 6%)
+
