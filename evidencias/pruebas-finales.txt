@@ -1,0 +1,45 @@
+
+ RUN  v5.1.2 /home/claude/u3/carrito-tdd
+
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-01 agrega un producto válido 3ms
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-02 agrega dos productos con ids distintos 1ms
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-03 acepta cantidad 1 (mínima válida) 0ms
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-04 acepta precio 0 (supuesto A-01) 0ms
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-05 el mismo id suma las cantidades (A-03) 0ms
+ ✓ tests/carrito.test.js > RF-01 Agregar productos > CT-06 modificar la lista devuelta no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 Subtotal y total > CT-16 subtotal de un carrito vacío es 0 0ms
+ ✓ tests/carrito.test.js > RF-02 Subtotal y total > CT-17 subtotal suma precio x cantidad de cada producto 0ms
+ ✓ tests/carrito.test.js > RF-02 Subtotal y total > CT-18 subtotal sin error de coma flotante (0.1 x 3 = 0.3) 0ms
+ ✓ tests/carrito.test.js > RF-02 Subtotal y total > CT-19 total sin descuento es igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-20 10 % sobre un subtotal de 100 da total 90 0ms
+ ✓ tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-21 descuento 0 deja el total igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-22 descuento 100 da total 0, nunca negativo 0ms
+ ✓ tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-23 19.99 x 3 con 15 % da 50.97 0ms
+ ✓ tests/carrito.test.js > RF-03 Descuento de 0 a 100 % > CT-24 un segundo descuento reemplaza al primero (A-04) 0ms
+ ✓ tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-28 actualizar la cantidad cambia el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-29 eliminar un producto lo quita del carrito 0ms
+ ✓ tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-30 eliminar el único producto deja el carrito vacío 0ms
+ ✓ tests/carrito.test.js > RF-04 Actualizar cantidades y eliminar productos > CT-31 el total refleja el descuento activo tras actualizar 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-07 mismo id con precio distinto lanza Error de conflicto 1ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-08 precio negativo lanza RangeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-10 cantidad 0 lanza RangeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-11 cantidad negativa lanza RangeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-12 cantidad decimal lanza RangeError (A-02) 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-14 nombre vacío lanza TypeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-15 id vacío lanza TypeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-25 descuento negativo lanza RangeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-26 descuento sobre 100 lanza RangeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-32 actualizar un id inexistente lanza Error claro 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-33 eliminar un id inexistente lanza Error claro 0ms
+ ✓ tests/carrito.test.js > RF-05 Entradas inválidas con errores claros > CT-34 actualizar a cantidad 0 lanza RangeError (A-05) 0ms
+ ✓ tests/carrito.test.js > RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura) > CT-09 precio como texto lanza TypeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura) > CT-13 cantidad como texto lanza TypeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura) > CT-27 descuento NaN lanza TypeError 3ms
+ ✓ tests/carrito.test.js > RF-05 Tipos inválidos (casos añadidos tras analizar la cobertura) > CT-35 actualizar a cantidad texto lanza TypeError 0ms
+ ✓ tests/carrito.test.js > RF-05 Producto ausente (hallado al explorar con cobertura al 100 %) > CT-36 agregar un producto indefinido lanza TypeError claro 0ms
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  04:32:49
+   Duration  208ms (import 40%, tests 39%, transform 12%, worker 8%)
+
