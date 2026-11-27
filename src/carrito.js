@@ -17,6 +17,14 @@ export class Carrito {
     return [...this.#productos.values()].map((p) => ({ ...p }));
   }
 
+  actualizarCantidad(id, cantidad) {
+    this.#productos.get(id).cantidad = cantidad;
+  }
+
+  eliminarProducto(id) {
+    this.#productos.delete(id);
+  }
+
   subtotal() {
     let suma = 0;
     for (const p of this.#productos.values()) {
